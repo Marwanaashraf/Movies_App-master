@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --main-color: #ff2c1f;
+  --text-color: #020307;
+  --bg-color: #fff;
+}
+body {
+  font-family: "Poppins", sans-serif;
+}
+/* custom scroll bar */
+html::-webkit-scrollbar {
+  width: 0.5rem;
+  background-color: var(--text-color);
+}
+html::-webkit-scrollbar-thumb {
+  background-color: var(--main-color);
+  border-radius: 5rem;
+}
+/* helping classes */
+.text-main {
+  color: var(--main-color);
+}
+.bg-main {
+  background-color: var(--main-color);
+}
+.text-color {
+  color: var(--text-color);
+}
+.btn {
+  @apply bg-main text-white py-2 px-5 rounded-lg font-semibold hover:bg-red-600 md:py-3 md:px-6;
+}
+section {
+  padding: 4.5rem 1.5rem;
+}
+/* Navbar */
+header.shadow {
+  background-color: var(--bg-color);
+  box-shadow: 0 0 4px rgb(14 55 54 / 15%);
+}
+header.shadow .navbar a {
+  color: var(--text-color);
+}
+header.shadow .logo {
+  color: var(--text-color);
+}
+.navbar a {
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--main-color);
+}
+.navbar a::after {
+  content: "";
+  position: absolute;
+  background-color: var(--main-color);
+  width: 0;
+  height: 3px;
+  left: 0;
+  bottom: -4px;
+  transition: 0.4s all linear;
+}
+.navbar a:hover::after,
+.navbar .home-active::after {
+  width: 100%;
+}
+/* Movies */
+.heading {
+  @apply font-medium text-xl uppercase border-b border-solid border-b-red-500 max-w-[1000px] ml-auto mr-auto;
+}
+.box-img img {
+  transition: 0.2s all linear;
+}
+.box-img img:hover {
+  transform: translateY(-10px);
+}
+/* footer */
+.social-icons a {
+  border-color: rgb(2, 3, 7, 0.4);
+  transition: 0.2s all linear;
+}
+/* Responsive */
+@media (max-width: 960px) {
+  #menu-icon {
+    display: initial;
+    color: var(--bg-color);
+  }
+  header.shadow #menu-icon {
+    color: var(--text-color);
+  }
+  .navbar {
+    position: absolute;
+    top: -578px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-color);
+    row-gap: 1.4rem;
+    padding: 20px;
+    box-shadow: 4px 4px 0 4px rgb(14 55 54 / 15%);
+    text-align: center;
+  }
+  .navbar a {
+    color: var(--text-color);
+    transition: 0.3s all linear;
+  }
+  .navbar a:hover {
+    color: var(--main-color);
+    border-bottom: 2px solid var(--main-color);
+  }
+  .navbar a::after {
+    display: none;
+  }
+  .navbar.active {
+    top: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .box .box-img img {
+    height: 240px;
+  }
+}
+
